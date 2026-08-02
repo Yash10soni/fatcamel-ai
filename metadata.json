@@ -1,0 +1,6 @@
+{
+  "name": "Fatcamel AI",
+  "description": "Deploy Your Digital Workforce with Precision AI and Workflow Automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
