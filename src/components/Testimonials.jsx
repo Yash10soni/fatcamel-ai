@@ -37,8 +37,11 @@ export default function Testimonials() {
     },
   ];
 
+  // Duplicate the array so the loop is seamless (no visible jump/reset)
+  const loopedTestimonials = [...testimonials, ...testimonials];
+
   return (
-    <section id="testimonials" className="py-20 md:py-32 bg-[#0a0e17] relative text-white border-t border-white/5">
+    <section id="testimonials" className="py-20 md:py-32 bg-[#0a0e17] relative text-white border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
@@ -56,64 +59,77 @@ export default function Testimonials() {
             <span>Trusted by 120+ High-Growth Tech & Enterprise Teams</span>
           </div>
         </div>
+      </div>
 
-        {/* 3 Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {testimonials.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="group bg-[#121826]/90 backdrop-blur-xl border border-white/10 hover:border-blue-500/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_40px_rgba(59,130,246,0.2)]"
-            >
-              <div>
-                {/* Metric Badge */}
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-xs font-mono font-semibold text-blue-300 mb-6">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  {item.metric}
-                </div>
+      {/* Circular auto-scrolling marquee track */}
+      <div className="relative w-full">
+        {/* Fade edges so cards don't hard-cut at the screen edge */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 z-20 bg-gradient-to-r from-[#0a0e17] to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 z-20 bg-gradient-to-l from-[#0a0e17] to-transparent" />
 
-                {/* Rating Stars */}
-                <div className="flex items-center gap-1 mb-4 text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-
-                {/* Quote Text */}
-                <p className="text-slate-200 text-base leading-relaxed mb-8 font-normal italic">
-                  "{item.quote}"
-                </p>
-              </div>
-
-              {/* Author Footer */}
-              <div className="flex items-center gap-3.5 pt-6 border-t border-white/10">
-                <img
-                  src={item.avatar}
-                  alt={item.author}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  width="48"
-                  height="48"
-                  className="w-12 h-12 rounded-full object-cover border-2 border-blue-500/40 shadow-md shrink-0 group-hover:border-cyan-400 transition-colors"
-                />
+        <div className="group overflow-hidden">
+          <div className="flex gap-6 sm:gap-8 w-max animate-marquee group-hover:[animation-play-state:paused]">
+            {loopedTestimonials.map((item, index) => (
+              <div
+                key={`${item.id}-${index}`}
+                className="w-[320px] sm:w-[380px] shrink-0 bg-[#121826]/90 backdrop-blur-xl border border-white/10 hover:border-blue-500/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_40px_rgba(59,130,246,0.2)]"
+              >
                 <div>
-                  <div className="font-bold text-white text-base flex items-center gap-1.5">
-                    <span>{item.author}</span>
-                    <ShieldCheck className="w-4 h-4 text-blue-400" />
+                  {/* Metric Badge */}
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-xs font-mono font-semibold text-blue-300 mb-6">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    {item.metric}
                   </div>
-                  <div className="text-xs text-slate-400 font-medium">
-                    {item.role}, <span className="text-blue-400 font-semibold">{item.company}</span>
+
+                  {/* Rating Stars */}
+                  <div className="flex items-center gap-1 mb-4 text-amber-400">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+
+                  {/* Quote Text */}
+                  <p className="text-slate-200 text-base leading-relaxed mb-8 font-normal italic">
+                    "{item.quote}"
+                  </p>
+                </div>
+
+                {/* Author Footer */}
+                <div className="flex items-center gap-3.5 pt-6 border-t border-white/10">
+                  <img
+                    src={item.avatar}
+                    alt={item.author}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    width="48"
+                    height="48"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-blue-500/40 shadow-md shrink-0"
+                  />
+                  <div>
+                    <div className="font-bold text-white text-base flex items-center gap-1.5">
+                      <span>{item.author}</span>
+                      <ShieldCheck className="w-4 h-4 text-blue-400" />
+                    </div>
+                    <div className="text-xs text-slate-400 font-medium">
+                      {item.role}, <span className="text-blue-400 font-semibold">{item.company}</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+          animation: marquee 30s linear infinite;
+        }
+      `}</style>
     </section>
   );
 }
